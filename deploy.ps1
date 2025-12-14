@@ -1,36 +1,47 @@
-# Trading Journal - Quick Deploy Script
+# 🚀 Quick Deploy to Production
 
-Write-Host "🚀 Trading Journal - Vercel Deployment" -ForegroundColor Cyan
+Write-Host "🚀 Deploying Trading Journal to Production" -ForegroundColor Cyan
 Write-Host ""
 
-# Check if git is initialized
-if (-not (Test-Path ".git")) {
-    Write-Host "📦 Initializing Git repository..." -ForegroundColor Yellow
-    git init
+# Check if there are changes
+$status = git status --porcelain
+if ($status) {
+    Write-Host "📝 Committing changes..." -ForegroundColor Yellow
+    
+    # Get commit message from user or use default
+    $message = Read-Host "Enter commit message (or press Enter for default)"
+    if ([string]::IsNullOrWhiteSpace($message)) {
+        $message = "Update: $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
+    }
+    
     git add .
-    git commit -m "Initial commit: Institutional trading journal with PWA support"
-    Write-Host "✅ Git initialized" -ForegroundColor Green
-} else {
-    Write-Host "✅ Git already initialized" -ForegroundColor Green
+    git commit -m $message
+    Write-Host "✅ Changes committed" -ForegroundColor Green
+}
+else {
+    Write-Host "ℹ️  No changes to commit" -ForegroundColor Blue
 }
 
+# Push to GitHub
 Write-Host ""
-Write-Host "Next steps:" -ForegroundColor Cyan
-Write-Host "1. Create GitHub repository at: https://github.com/new" -ForegroundColor White
-Write-Host "2. Run these commands:" -ForegroundColor White
-Write-Host ""
-Write-Host "   git remote add origin https://github.com/YOUR_USERNAME/trading-journal.git" -ForegroundColor Yellow
-Write-Host "   git branch -M main" -ForegroundColor Yellow
-Write-Host "   git push -u origin main" -ForegroundColor Yellow
-Write-Host ""
-Write-Host "3. Deploy to Vercel:" -ForegroundColor White
-Write-Host "   - Go to https://vercel.com" -ForegroundColor Yellow
-Write-Host "   - Click 'New Project'" -ForegroundColor Yellow
-Write-Host "   - Import your repository" -ForegroundColor Yellow
-Write-Host "   - Add environment variables from .env.local" -ForegroundColor Yellow
-Write-Host ""
-Write-Host "📱 After deployment, install as PWA on iPhone:" -ForegroundColor Cyan
-Write-Host "   - Open in Safari" -ForegroundColor Yellow
-Write-Host "   - Tap Share → Add to Home Screen" -ForegroundColor Yellow
-Write-Host ""
-Write-Host "📚 Full guide: deployment-guide.md" -ForegroundColor Green
+Write-Host "📤 Pushing to GitHub..." -ForegroundColor Yellow
+git push
+
+if ($LASTEXITCODE -eq 0) {
+    Write-Host "✅ Pushed to GitHub successfully" -ForegroundColor Green
+    Write-Host ""
+    Write-Host "⏳ Vercel will auto-deploy in ~2 minutes" -ForegroundColor Cyan
+    Write-Host ""
+    Write-Host "🔗 Check deployment status:" -ForegroundColor White
+    Write-Host "   https://vercel.com/dashboard" -ForegroundColor Yellow
+    Write-Host ""
+    Write-Host "✨ Your changes will be live shortly!" -ForegroundColor Green
+}
+else {
+    Write-Host "❌ Push failed" -ForegroundColor Red
+    Write-Host ""
+    Write-Host "💡 If you haven't set up GitHub yet:" -ForegroundColor Yellow
+    Write-Host "   1. Create repo at: https://github.com/new" -ForegroundColor White
+    Write-Host "   2. Run: git remote add origin https://github.com/YOUR_USERNAME/trading-journal.git" -ForegroundColor White
+    Write-Host "   3. Run: git push -u origin main" -ForegroundColor White
+}

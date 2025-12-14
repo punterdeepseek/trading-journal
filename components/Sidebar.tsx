@@ -33,10 +33,13 @@ export default function Sidebar({ onUploadComplete, onDateFilter }: SidebarProps
 
                         <div className="sidebar-section">
                             <h3 className="sidebar-title">⚙️ Settings</h3>
-                            <button className="sidebar-button">
+                            <button
+                                className="sidebar-button"
+                                onClick={() => window.open('/api/export-csv', '_blank')}
+                            >
                                 Export CSV
                             </button>
-                            <button className="sidebar-button">
+                            <button className="sidebar-button" disabled style={{ opacity: 0.5, cursor: 'not-allowed' }}>
                                 Clear All Data
                             </button>
                         </div>
